@@ -36,7 +36,7 @@ src_unpack() {
 
 src_install() {
 	cargo_src_install --path "${PN}"
-	systemd_dounit "${PN}/system-files/systemd/${PN}.service"
-	systemd_dounit "${PN}/system-files/systemd/${PN}-shutdown.service"
+	systemd_dounit "${PN}-systemd-link/system-files/systemd/${PN}.service"
+	systemd_dounit "${PN}-systemd-link/system-files/systemd/${PN}-shutdown.service"
 	einstalldocs
 }
