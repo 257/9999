@@ -20,11 +20,20 @@ LICENSE+="
 SLOT="0"
 KEYWORDS=""
 
+RDEPEND="
+	sys-libs/glibc
+"
+
 src_unpack() {
 	git-r3_src_unpack
 	pushd "${S}/${PN}" >/dev/null || die
 	cargo_live_src_unpack
 	popd >/dev/null || die
+}
+
+src_configure() {
+	export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-static-libgcc"
+	cargo_src_configure
 }
 
 src_install() {
