@@ -19,9 +19,11 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS=""
+IUSE="kmscon"
 
 RDEPEND="
 	sys-libs/glibc
+	kmscon? ( sys-apps/kmscon )
 "
 
 src_unpack() {
@@ -38,7 +40,15 @@ src_configure() {
 
 src_install() {
 	cargo_src_install --path "${PN}"
-	systemd_dounit "${PN}-systemd-link/system-files/systemd/${PN}.service"
-	systemd_dounit "${PN}-systemd-link/system-files/systemd/${PN}-shutdown.service"
+	systemd_install_dropin systemd-hibernate-resume.service \
+			"${PN}-systemd/system-files/systemd/systemd-hibernate-resume.service.d/${PN}.conf"
+	systemd_dounit "${PN}-systemd/system-files/systemd/${PN}.service"
+	systemd_dounit "${PN}-systemd/system-files/systemd/${PN}-shutdown.service"
+	if use kmscon; then
+		systemd_install_dropin "${PN}.service" \
+			"${PN}-systemd/system-files/systemd/kmscon/bootvine.service.d/kmscon.conf"
+		systemd_install_dropin "${PN}-shutdown.service" \
+			"${PN}-systemd/system-files/systemd/kmscon/bootvine-shutdown.service.d/kmscon.conf"
+	fi
 	einstalldocs
 }

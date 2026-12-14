@@ -5,11 +5,8 @@
 		<email>paymon@encs.concordia.ca</email>
 		<name>Paymon MARANDI</name>
 	</maintainer>
-	<maintainer type="project" proxied="proxy">
-		<email>proxy-maint@gentoo.org</email>
-		<name>Proxy Maintainers</name>
-	</maintainer>
 	<upstream>
 		<remote-id type="codeberg">wvhulle/bootvine</remote-id>
 	</upstream>
+	<use><flag name="kmscon">Richer look with kmscon</flag></use>
 </pkgmetadata>
