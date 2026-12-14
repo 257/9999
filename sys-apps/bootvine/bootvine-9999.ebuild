@@ -3,12 +3,9 @@
 
 EAPI=8
 
-# Avoid QA warnings
-TMPFILES_OPTIONAL=1
-UDEV_OPTIONAL=1
-
 QA_PKGCONFIG_VERSION=$(ver_cut 1)
 
+RUST_MIN_VER="1.95"
 inherit cargo git-r3 systemd
 
 DESCRIPTION="Boot and shutdown progress for systemd on the console, with each job nested under the units waiting on it"
