@@ -8,27 +8,23 @@ QA_PKGCONFIG_VERSION=$(ver_cut 1)
 RUST_MIN_VER="1.95"
 inherit cargo git-r3 systemd
 
-DESCRIPTION="Boot and shutdown progress for systemd on the console, with each job nested under the units waiting on it"
+DESCRIPTION="Boot and shutdown progress for systemd on the console"
 HOMEPAGE="https://codeberg.org/wvhulle/bootvine"
 EGIT_REPO_URI="${HOMEPAGE}.git"
 
-SRC_URI="
-	${CARGO_CRATE_URIS}
-"
-
 LICENSE="GPL-3+"
-# Dependent crate licenses
 LICENSE+="
 	Apache-2.0 LGPL-2.1+ GCC-exception-2.0 MIT Unicode-3.0
 	Unicode-DFS-2016 Unlicense WTFPL-2 ZLIB
 "
 SLOT="0"
+KEYWORDS=""
 
 src_unpack() {
-    git-r3_src_unpack
-    pushd "${S}/${PN}" >/dev/null || die
-    cargo_live_src_unpack
-    popd >/dev/null || die
+	git-r3_src_unpack
+	pushd "${S}/${PN}" >/dev/null || die
+	cargo_live_src_unpack
+	popd >/dev/null || die
 }
 
 src_install() {
