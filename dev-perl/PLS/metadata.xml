@@ -6,6 +6,6 @@
 		<name>Paymon</name>
 	</maintainer>
 	<upstream>
-    <remote-id type="github">FractalBoy/perl-language-server</remote-id>
+		<remote-id type="github">FractalBoy/perl-language-server</remote-id>
 	</upstream>
 </pkgmetadata>
